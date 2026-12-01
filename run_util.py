@@ -1,3 +1,4 @@
+import sys
 import time
 
 from aocd import get_data, submit
@@ -37,3 +38,13 @@ def run_puzzle(day, part_a, part_b, examples):
 
     end = time.perf_counter_ns()
     print(f'total duration: {(end - start) / 1E6} ms')
+
+
+if __name__ == '__main__':
+    # The JavaScript runner uses the same input cache and submission client.
+    day, *submission = sys.argv[1:]
+    if submission:
+        part, answer = submission
+        submit(answer=answer, day=int(day), part=part)
+    else:
+        sys.stdout.write(get_data(day=int(day)))
